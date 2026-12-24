@@ -16,6 +16,7 @@
     "@browserbasehq/stagehand": "^3.7.5",
     "@openrouter/ai-sdk-provider": "^2.10.0",
     "ai": "^6.0.353",
+    "axios": "^1.23.0",
     "bcrypt": "^6.0.0",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
