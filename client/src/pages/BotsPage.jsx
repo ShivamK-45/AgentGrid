@@ -9,7 +9,9 @@ import { LoadingState } from "../components/ui/LoadingState.jsx";
 import { Dropdown } from "../components/ui/Dropdown.jsx";
 import { ConfirmDialog, Modal } from "../components/ui/Modal.jsx";
 import { BotAvatar } from "../utils/botIcons.jsx";
-import { DUMMY_BOTS } from "../assets/assets.js";
+import { api } from "../services/api.js";
+import toast from "react-hot-toast";
+
 
 export function BotsPage() {
     const navigate = useNavigate();
@@ -21,7 +23,7 @@ export function BotsPage() {
 
     const loadData = async () => {
         try {
-            const botsRes = { bots: DUMMY_BOTS };
+            const botsRes = await api.get("/api/bots");
             setBots(botsRes.bots || []);
         } catch (err) {
             toast.error(err.message || "Failed to load bots.");

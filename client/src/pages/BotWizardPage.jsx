@@ -8,6 +8,7 @@ import { Button } from "../components/ui/Button.jsx";
 import { Input, Textarea } from "../components/ui/Input.jsx";
 import { BOT_AVATAR_OPTIONS, BotAvatar } from "../utils/botIcons.jsx";
 import { BOT_TEMPLATES } from "../utils/botTemplates.js";
+import { api } from "../services/api.js";
 
 const DEFAULT_FORM = {
     name: "",
@@ -98,7 +99,15 @@ export function BotWizardPage() {
             return;
         }
         setSaving(true);
-        navigate("/bots");
+        try {
+            await api.post("/api/bots", { ...form });
+            toast.success("Bot Created!");
+            navigate("/bots");
+        } catch (err) {
+            toast.error(err.message || "Failed To Save Bot.");
+        } finally {
+            setSaving(false);
+        }
     };
 
     return (

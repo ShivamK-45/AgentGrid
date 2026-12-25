@@ -9,7 +9,7 @@ import { StatusBadge } from "../components/ui/StatusBadge.jsx";
 import { LoadingState } from "../components/ui/LoadingState.jsx";
 import { Markdown } from "../components/ui/Markdown.jsx";
 import { BotAvatar, formatBytes, formatDate, formatDuration } from "../utils/botIcons.jsx";
-import { DUMMY_TASKS } from "../assets/assets.js";
+import { api } from "../services/api.js";
 
 export function TaskDetailPage() {
     const { id } = useParams();
@@ -20,7 +20,7 @@ export function TaskDetailPage() {
 
     const fetchTask = useCallback(async () => {
         try {
-            const res = { task: DUMMY_TASKS.find((task) => task._id === id) };
+            const res = await api.get(`/api/tasks/${id}`);
             setTask(res.task);
         } catch (err) {
             toast.error(err.message || "Task not found.");
@@ -48,13 +48,29 @@ export function TaskDetailPage() {
     }, [task?.status, fetchTask]);
 
     const handleCancel = async () => {
-        toast.success("Task cancelled");
-        setActing(false);
+        setActing(true);
+        try {
+            await api.post(`/api/tasks/${id}/cancel`);
+            toast.success("Task Cancelled");
+            await fetchTask();
+        } catch (err) {
+            toast.error(err.message);
+        } finally {
+            setActing(false);
+        }
     };
 
     const handleRetry = async () => {
-        toast.success("Task restarted");
-        setActing(false);
+        setActing(true);
+        try {
+            await api.post(`/api/tasks/${id}/retry`);
+            toast.success("Task Restarted");
+            await fetchTask();
+        } catch (err) {
+            toast.error(err.message);
+        } finally {
+            setActing(false);
+        }
     };
 
     if (loading || !task) {

@@ -10,7 +10,7 @@ import { StatusBadge } from "../components/ui/StatusBadge.jsx";
 import { EmptyState } from "../components/ui/EmptyState.jsx";
 import { LoadingState } from "../components/ui/LoadingState.jsx";
 import { BotAvatar, formatDate } from "../utils/botIcons.jsx";
-import { DUMMY_DASHBOARD } from "../assets/assets.js";
+import {api} from "../services/api.js";
 
 export function DashboardPage() {
     const navigate = useNavigate();
@@ -26,7 +26,7 @@ export function DashboardPage() {
 
     const loadDashboard = async () => {
         try {
-            const dashRes = DUMMY_DASHBOARD;
+            const dashRes = await api.get("/api/tasks/dashboard");
             setData(dashRes);
             const activeBots = dashRes.activeBots || [];
             setBots(activeBots);
