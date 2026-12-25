@@ -9,10 +9,11 @@ import { BotChatPage } from "./pages/BotChatPage.jsx";
 import { TasksPage } from "./pages/TasksPage.jsx";
 import { TaskDetailPage } from "./pages/TaskDetailPage.jsx";
 import { FilesPage } from "./pages/FilesPage.jsx";
+import { AuthProvider } from "./context/AuthContext.jsx";
 
 export default function App() {
     return (
-        <>
+        <AuthProvider>
             <Toaster position="bottom-right" toastOptions={{ style: { fontSize: "13px", borderRadius: "10px", background: "#18181b", color: "#f4f4f5", border: "1px solid #27272a" } }} />
             <Routes>
                 <Route path="/login" element={<LoginPage mode="login" />} />
@@ -27,6 +28,6 @@ export default function App() {
                 </Route>
                 <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
-        </>
+        </AuthProvider>
     );
 }

@@ -1,6 +1,6 @@
 import { NavLink } from "react-router-dom";
 import { LayoutDashboard, Bot, ListChecks, FolderOpen, PanelLeftClose, PanelLeftOpen, X, LogOut } from "lucide-react";
-import { DUMMY_USER } from "../../assets/assets.js";
+import { useAuth } from "../../context/AuthContext";
 
 const NAV_GROUPS = [
     {
@@ -18,7 +18,7 @@ const NAV_GROUPS = [
 ];
 
 export function Sidebar({ collapsed, setCollapsed, mobileOpen, setMobileOpen }) {
-    const { user, logout } = { user: DUMMY_USER, logout: () => {} };
+    const { user, logout } = useAuth()
 
     const sidebarContent = (isMobile = false) => (
         <div className="flex flex-col h-full bg-zinc-900 border-r border-zinc-800 select-none">

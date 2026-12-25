@@ -1,9 +1,10 @@
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { LoadingState } from "../ui/LoadingState.jsx";
-import { DUMMY_USER } from "../../assets/assets.js";
+import { useAuth } from "../../context/AuthContext.jsx";
+
 
 export function ProtectedRoute() {
-    const { user, loading } = { user: DUMMY_USER, loading: false };
+    const { user, loading } = useAuth();
     const location = useLocation();
 
     if (loading) {

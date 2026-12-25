@@ -4,11 +4,12 @@ import { MailIcon, LockIcon, UserIcon } from "lucide-react";
 import toast from "react-hot-toast";
 import { Input } from "../components/ui/Input.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { useAuth } from "../context/AuthContext.jsx";
 
 export function LoginPage({ mode }) {
     const location = useLocation();
     const navigate = useNavigate();
-    const { login, signup } = { login: () => {}, signup: () => {} };
+    const { login, signup } = useAuth();
 
     const [isRegister, setIsRegister] = useState(false);
     const [form, setForm] = useState({ name: "", email: "", password: "" });
